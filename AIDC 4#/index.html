@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Smart Sentinel – Digital Identity & Session Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- QR Code library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orbit"></div>
+    <div class="bg-orbit bg-orbit-2"></div>
+
+    <main class="shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="brand-pulse"></span>
+            <span class="brand-dot"></span>
+          </div>
+          <div>
+            <h1>The Smart Sentinel</h1>
+            <p>Digital Identity &amp; Session Intelligence</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="badge badge-gold">
+            <i class="fa-solid fa-shield-halved"></i>
+            Campus-grade Zero-Server Security
+          </span>
+          <span id="clock" class="clock"></span>
+        </div>
+      </header>
+
+      <!-- Auth gateway -->
+      <section id="view-auth" class="view active-view">
+        <div class="panel panel-split">
+          <div class="panel-left">
+            <h2 class="headline">
+              Welcome to your
+              <span>Luxury Campus Console</span>
+            </h2>
+            <p class="lead">
+              Manage digital identities, monitor engagement in real-time, and keep every
+              session under a watchful, elegant eye — all within your browser.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fa-solid fa-id-card-clip"></i>
+                Smart digital ID cards with built‑in expiry &amp; QR identity.
+              </li>
+              <li>
+                <i class="fa-solid fa-person-chalkboard"></i>
+                Admin oversight with live session intelligence.
+              </li>
+              <li>
+                <i class="fa-solid fa-eye"></i>
+                Presence‑aware student dashboard with inactivity protection.
+              </li>
+            </ul>
+          </div>
+          <div class="panel-right">
+            <div class="role-toggle">
+              <button class="role-btn active" data-role="admin">Admin</button>
+              <button class="role-btn" data-role="student">Student</button>
+            </div>
+
+            <form id="login-form" class="form-card">
+              <h3 id="login-title">
+                <i class="fa-solid fa-user-shield"></i>
+                Admin Sign In
+              </h3>
+              <div class="form-group">
+                <label for="login-username">Username / ID</label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-circle-user input-icon"></i>
+                  <input
+                    type="text"
+                    id="login-username"
+                    placeholder="admin@sentinel"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter secure password"
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <span>Enter Console</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <p class="hint" id="login-hint"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin dashboard -->
+      <section id="view-admin" class="view">
+        <div class="view-header">
+          <div>
+            <h2>
+              <i class="fa-solid fa-user-shield"></i>
+              Admin Command Center
+            </h2>
+            <p>Curate identities and audit engagement in a single, fluid canvas.</p>
+          </div>
+          <div class="view-header-actions">
+            <span class="badge badge-soft"
+              ><i class="fa-solid fa-database"></i> 100% LocalStorage</span
+            >
+            <button id="reset-data" class="btn btn-ghost">
+              <i class="fa-solid fa-eraser"></i>
+              Reset Data
+            </button>
+            <button id="admin-logout" class="btn btn-ghost">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Registration & Smart ID -->
+          <div class="card glass">
+            <h3 class="card-title">
+              <i class="fa-solid fa-user-plus"></i>
+              Register New Student
+            </h3>
+            <form id="student-form" class="form-grid">
+              <div class="form-group">
+                <label for="student-name">Full Name</label>
+                <input id="student-name" type="text" placeholder="e.g. Ayesha Khan" required />
+              </div>
+              <div class="form-group">
+                <label for="student-id">Unique ID</label>
+                <input
+                  id="student-id"
+                  type="text"
+                  placeholder="e.g. STU-2026-001"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="student-course">Course / Program</label>
+                <input
+                  id="student-course"
+                  type="text"
+                  placeholder="e.g. BS Computer Science"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="student-image">Profile Image</label>
+                <input id="student-image" type="file" accept="image/*" />
+                <small>Stored securely inside this browser only.</small>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-bolt"></i>
+                  Generate Smart ID &amp; Credentials
+                </button>
+              </div>
+            </form>
+
+            <div id="credentials-display" class="credentials-display hidden">
+              <h4>
+                <i class="fa-solid fa-key"></i>
+                Fresh Credentials
+              </h4>
+              <p>
+                Share these details with the student. They are also securely persisted in
+                LocalStorage.
+              </p>
+              <div class="credentials-grid">
+                <div>
+                  <span class="label">Student ID</span>
+                  <span id="cred-id" class="value"></span>
+                </div>
+                <div>
+                  <span class="label">Login Password</span>
+                  <span id="cred-pass" class="value value-accent"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Smart ID card -->
+          <div class="card id-card-wrapper">
+            <h3 class="card-title">
+              <i class="fa-solid fa-id-badge"></i>
+              Smart Digital Identity Card
+            </h3>
+            <div id="id-card" class="id-card">
+              <div class="id-header">
+                <div>
+                  <span class="mini-label">System</span>
+                  <h4>The Smart Sentinel</h4>
+                  <p>Student Access Credential</p>
+                </div>
+                <div class="id-chip">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="id-body">
+                <div class="avatar">
+                  <img id="id-photo" alt="Student photo" />
+                  <span class="status-dot"></span>
+                </div>
+                <div class="id-meta">
+                  <div class="id-field">
+                    <span class="label">Name</span>
+                    <span id="id-name" class="value muted">Awaiting registration…</span>
+                  </div>
+                  <div class="id-field">
+                    <span class="label">Student ID</span>
+                    <span id="id-uid" class="value muted">—</span>
+                  </div>
+                  <div class="id-field">
+                    <span class="label">Course</span>
+                    <span id="id-course" class="value muted">—</span>
+                  </div>
+                  <div class="id-field id-dates">
+                    <div>
+                      <span class="label">Issued</span>
+                      <span id="id-issued" class="value muted">—</span>
+                    </div>
+                    <div>
+                      <span class="label">Expiry</span>
+                      <span id="id-expiry" class="value value-expiry">—</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="id-qr">
+                  <div id="id-qr-code" class="qr-box"></div>
+                  <span class="mini-label">Machine‑Readable ID</span>
+                </div>
+              </div>
+              <div class="id-footer">
+                <span><i class="fa-solid fa-shield"></i> Sentinel Verified</span>
+                <span><i class="fa-solid fa-wave-square"></i> Live Presence Ready</span>
+              </div>
+            </div>
+            <div class="id-card-actions">
+              <button id="print-id-btn" class="btn btn-ghost btn-small">
+                <i class="fa-solid fa-print"></i>
+                Print ID Card
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session report -->
+        <div class="card glass wide">
+          <div class="card-header-inline">
+            <h3 class="card-title">
+              <i class="fa-solid fa-chart-line"></i>
+              Activity Monitoring Report
+            </h3>
+            <button id="refresh-report" class="btn btn-ghost">
+              <i class="fa-solid fa-rotate"></i>
+              Refresh
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Login Time</th>
+                  <th>Logout Time</th>
+                  <th>Session Duration</th>
+                </tr>
+              </thead>
+              <tbody id="session-table-body">
+                <tr>
+                  <td colspan="5" class="empty-state">
+                    No sessions yet. Once students start logging in, detailed records will
+                    appear here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student dashboard -->
+      <section id="view-student" class="view">
+        <div class="view-header">
+          <div>
+            <h2>
+              <i class="fa-solid fa-user-graduate"></i>
+              Student Presence Console
+            </h2>
+            <p>Stay active, stay connected — your session is monitored in real time.</p>
+          </div>
+          <div class="view-header-actions">
+            <span class="badge badge-soft" id="student-identity-pill"></span>
+            <button id="student-logout" class="btn btn-ghost">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card glass">
+            <h3 class="card-title">
+              <i class="fa-solid fa-stopwatch"></i>
+              Live Session Monitor
+            </h3>
+            <div class="session-time">
+              <div>
+                <span class="label">Current Session Duration</span>
+                <span id="session-timer" class="big-time">00:00:00</span>
+              </div>
+              <div>
+                <span class="label">Session Started At</span>
+                <span id="session-start-at" class="value"></span>
+              </div>
+            </div>
+
+            <div class="session-status">
+              <div>
+                <span class="mini-label">Presence Status</span>
+                <span id="presence-status" class="presence-pill active"
+                  ><i class="fa-solid fa-circle"></i> Actively engaged</span
+                >
+              </div>
+              <div>
+                <span class="mini-label">Last Activity</span>
+                <span id="last-activity" class="value"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <h3 class="card-title">
+              <i class="fa-solid fa-bell"></i>
+              Inactivity Protection
+            </h3>
+            <p class="lead small">
+              The console continuously listens for your mouse and keyboard activity. If you
+              remain inactive for <strong>2 minutes</strong>, you will receive an elegant warning.
+              Ignoring it will safely terminate your session and log your final duration.
+            </p>
+            <ul class="timeline">
+              <li>
+                <span class="dot"></span>
+                <div>
+                  <h4>0 – 2 minutes</h4>
+                  <p>Normal tracking. Move, click, or type to stay marked as present.</p>
+                </div>
+              </li>
+              <li>
+                <span class="dot dot-warning"></span>
+                <div>
+                  <h4>After 2 minutes</h4>
+                  <p>A glowing warning banner appears asking you to confirm your presence.</p>
+                </div>
+              </li>
+              <li>
+                <span class="dot dot-danger"></span>
+                <div>
+                  <h4>Grace window</h4>
+                  <p>
+                    If no response is detected during the grace window, the Sentinel ends your
+                    session and records the final duration for the Admin.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Presence / inactivity warning banner -->
+    <div id="inactivity-banner" class="inactivity-banner hidden">
+      <div class="inactivity-banner-inner">
+        <div class="banner-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div class="banner-content">
+          <h4>Are you still with us?</h4>
+          <p>
+            We have not detected any activity for a while. Please move your mouse, click, or type
+            to keep this session active, or it will be automatically ended.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

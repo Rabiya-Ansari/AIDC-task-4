@@ -1,0 +1,10 @@
+{
+  "name": "the-smart-sentinel",
+  "version": "1.0.0",
+  "description": "Browser-only Digital Identity & Session Manager using LocalStorage.",
+  "private": true,
+  "scripts": {
+    "start": "echo \"Open index.html directly in your browser.\""
+  }
+}
+

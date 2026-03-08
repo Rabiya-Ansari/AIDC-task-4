@@ -72,7 +72,7 @@ function updateSession(sessionId, updates) {
  */
 function renderView() {
     const appEl = document.getElementById('app');
-    
+
     // Check session
     const activeUserId = sessionStorage.getItem('activeUserId');
     if (activeUserId && !state.currentUser) {
@@ -130,7 +130,7 @@ function getLoginHTML() {
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-brand-400 text-slate-500">
                                 <i class="fa-solid fa-user"></i>
                             </div>
-                            <input type="text" id="loginId" required class="glass-input block w-full pl-11 pr-4 py-3 sm:text-sm rounded-xl" placeholder="e.g. ADMIN">
+                            <input type="text" id="loginId" required class="glass-input block w-full pl-11 pr-4 py-3 sm:text-sm rounded-xl" placeholder="USER / ADMIN">
                         </div>
                     </div>
                     <div>
@@ -162,15 +162,15 @@ function setupLoginHandlers() {
         e.preventDefault();
         const idVal = document.getElementById('loginId').value.trim();
         const passVal = document.getElementById('loginPassword').value;
-        
+
         const users = getUsers();
         let user = users.find(u => u.id.toLowerCase() === idVal.toLowerCase() || u.name.toLowerCase() === idVal.toLowerCase());
-        
+
         if (user && user.password === passVal) {
             sessionStorage.setItem('activeUserId', user.id);
             state.currentUser = user;
             state.currentView = user.role === 'admin' ? 'admin-dashboard' : 'student-dashboard';
-            
+
             showToast('Authentication Successful', 'success');
             renderView();
         } else {
@@ -181,7 +181,7 @@ function setupLoginHandlers() {
 
 function performLogout() {
     if (state.currentUser && state.currentUser.role === 'student' && window.userSessionManager) {
-         window.userSessionManager.endSession();
+        window.userSessionManager.endSession();
     }
     sessionStorage.removeItem('activeUserId');
     state.currentUser = null;
@@ -196,7 +196,7 @@ function performLogout() {
 function showToast(message, type = 'info') {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
-    
+
     let icon = 'fa-info-circle text-blue-400';
     let border = 'border-blue-500/50';
     if (type === 'success') { icon = 'fa-shield-check text-emerald-400'; border = 'border-emerald-500/50'; }
@@ -208,9 +208,9 @@ function showToast(message, type = 'info') {
         <i class="fa-solid ${icon} text-xl bg-white/5 p-2 rounded-lg"></i>
         <p class="text-sm text-slate-200 font-medium tracking-wide">${message}</p>
     `;
-    
+
     container.appendChild(toast);
-    
+
     setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(10px) scale(0.95)';
@@ -226,21 +226,21 @@ function getAdminDashboardHTML() {
     const users = getUsers().filter(u => u.role === 'student');
 
     // Generate Session Table Rows
-    const sessionRows = sessions.sort((a,b) => b.startTime - a.startTime).map(s => {
+    const sessionRows = sessions.sort((a, b) => b.startTime - a.startTime).map(s => {
         const student = users.find(u => u.id === s.userId);
         const name = student ? student.name : (s.userId === 'ADMIN' ? 'Administrator' : s.userId);
-        const durationStr = s.endTime 
-            ? ((s.endTime - s.startTime) / 1000 / 60).toFixed(1) + ' min' 
+        const durationStr = s.endTime
+            ? ((s.endTime - s.startTime) / 1000 / 60).toFixed(1) + ' min'
             : '<span class="pulse-glow text-emerald-300">Active</span>';
-        
+
         return `
             <tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
                 <td class="py-3 px-4 flex items-center gap-3">
                     ${student && student.photo ? `<img src="${student.photo}" class="w-8 h-8 rounded-xl object-cover border border-white/10 group-hover:border-brand-400/50 transition-colors">` : `<div class="w-8 h-8 rounded-xl bg-slate-700 flex items-center justify-center text-[10px]"><i class="fa-solid fa-user"></i></div>`}
                     <span class="font-medium text-slate-200 group-hover:text-brand-300 transition-colors">${name}</span>
                 </td>
-                <td class="py-3 px-4 text-slate-400 text-sm">${new Date(s.startTime).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})}</td>
-                <td class="py-3 px-4 text-slate-400 text-sm">${s.endTime ? new Date(s.endTime).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '-'}</td>
+                <td class="py-3 px-4 text-slate-400 text-sm">${new Date(s.startTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+                <td class="py-3 px-4 text-slate-400 text-sm">${s.endTime ? new Date(s.endTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'}</td>
                 <td class="py-3 px-4">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide ${s.endTime ? 'bg-slate-500/10 text-slate-300 border border-slate-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'}">
                         ${s.endTime ? '<i class="fa-solid fa-clock-rotate-left"></i> ' + durationStr : '<i class="fa-solid fa-circle-play animate-pulse"></i> Live Session'}
@@ -394,7 +394,7 @@ function getAdminDashboardHTML() {
 }
 
 function setupAdminHandlers() {
-    let photoDataUrl = 'https://ui-avatars.com/api/?background=334155&color=fff&name=S'; 
+    let photoDataUrl = 'https://ui-avatars.com/api/?background=334155&color=fff&name=S';
     const photoInput = document.getElementById('regPhoto');
     if (photoInput) {
         photoInput.addEventListener('change', (e) => {
@@ -413,11 +413,11 @@ function setupAdminHandlers() {
     if (form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const name = document.getElementById('regName').value.trim();
             const id = document.getElementById('regId').value.trim();
             const course = document.getElementById('regCourse').value.trim();
-            
+
             const users = getUsers();
             if (users.some(u => u.id === id)) {
                 showToast('ID already exists!', 'error');
@@ -426,21 +426,21 @@ function setupAdminHandlers() {
 
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
             let randomStr = '';
-            for(let i=0; i<4; i++) randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
+            for (let i = 0; i < 4; i++) randomStr += chars.charAt(Math.floor(Math.random() * chars.length));
             const generatedPassword = name.split(' ')[0].toLowerCase() + '-' + randomStr;
 
             const creationDate = new Date();
             const expiryDate = new Date(creationDate);
             expiryDate.setDate(expiryDate.getDate() + 365);
-            
+
             const newUser = {
                 role: 'student',
                 id: id,
                 name: name,
                 course: course,
                 password: generatedPassword,
-                photo: photoDataUrl === 'https://ui-avatars.com/api/?background=334155&color=fff&name=S' 
-                    ? `https://ui-avatars.com/api/?background=random&color=fff&name=${encodeURIComponent(name)}` 
+                photo: photoDataUrl === 'https://ui-avatars.com/api/?background=334155&color=fff&name=S'
+                    ? `https://ui-avatars.com/api/?background=random&color=fff&name=${encodeURIComponent(name)}`
                     : photoDataUrl,
                 creationDate: creationDate.getTime(),
                 expiryDate: expiryDate.getTime()
@@ -448,24 +448,24 @@ function setupAdminHandlers() {
 
             saveUser(newUser);
             showToast('Identity Generated Successfully', 'success');
-            
+
             document.getElementById('cardName').textContent = name;
             document.getElementById('cardId').textContent = id;
             document.getElementById('cardCourse').textContent = course;
             document.getElementById('cardPhoto').src = newUser.photo;
             document.getElementById('cardCreds').textContent = `Pass: ${generatedPassword}`;
-            document.getElementById('cardExpiry').textContent = expiryDate.toLocaleDateString([], {year: 'numeric', month: 'short', day: 'numeric'});
-            
+            document.getElementById('cardExpiry').textContent = expiryDate.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+
             const qrContainer = document.getElementById('cardQR');
-            qrContainer.innerHTML = ''; 
+            qrContainer.innerHTML = '';
             if (typeof QRCode !== 'undefined') {
                 new QRCode(qrContainer, {
-                    text: JSON.stringify({id: id, v: expiryDate.getTime()}),
+                    text: JSON.stringify({ id: id, v: expiryDate.getTime() }),
                     width: 56,
                     height: 56,
-                    colorDark : "#0f172a",
-                    colorLight : "#ffffff",
-                    correctLevel : QRCode.CorrectLevel.L
+                    colorDark: "#0f172a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L
                 });
             } else {
                 qrContainer.innerHTML = '<i class="fa-solid fa-qrcode text-3xl text-slate-800"></i>';
@@ -473,7 +473,7 @@ function setupAdminHandlers() {
 
             const cardContainer = document.getElementById('idCardPreviewContainer');
             cardContainer.classList.remove('hidden');
-            
+
             form.reset();
             photoDataUrl = 'https://ui-avatars.com/api/?background=334155&color=fff&name=S';
         });
@@ -559,7 +559,7 @@ function getStudentDashboardHTML() {
                         <div>
                             <div class="text-[11px] text-slate-300 font-bold uppercase tracking-widest opacity-80 mb-2">Validity</div>
                             <div class="text-sm font-semibold ${user.expiryDate > Date.now() ? 'text-emerald-400' : 'text-red-400'} uppercase tracking-wider">
-                                Exp: ${new Date(user.expiryDate).toLocaleDateString([], {year: 'numeric', month: 'long', day: 'numeric'})}
+                                Exp: ${new Date(user.expiryDate).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' })}
                             </div>
                         </div>
                         <div class="bg-white p-2.5 rounded-2xl shadow-xl">
@@ -601,12 +601,12 @@ function setupStudentHandlers() {
         if (qrContainer && typeof QRCode !== 'undefined') {
             qrContainer.innerHTML = '';
             new QRCode(qrContainer, {
-                text: JSON.stringify({id: user.id, v: user.expiryDate}),
+                text: JSON.stringify({ id: user.id, v: user.expiryDate }),
                 width: 64,
                 height: 64,
-                colorDark : "#0f172a",
-                colorLight : "#ffffff",
-                correctLevel : QRCode.CorrectLevel.L
+                colorDark: "#0f172a",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.L
             });
         }
     }, 100);
@@ -628,17 +628,17 @@ class SessionManager {
         this.userId = userId;
         this.sessionId = 'ses_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
         this.startTime = Date.now();
-        
+
         this.idleTimeoutMinutes = 2;
         this.warningSeconds = 30;
-        
+
         this.idleTimer = null;
         this.warningInterval = null;
         this.uiTimerInterval = null;
-        
+
         this.lastActivity = Date.now();
         this.isWarning = false;
-        
+
         this.activityEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
         this.handleActivity = this.resetIdleTimer.bind(this);
     }
@@ -659,7 +659,7 @@ class SessionManager {
 
     bindEvents() {
         this.activityEvents.forEach(evt => document.addEventListener(evt, this.handleActivity));
-        
+
         // Modal button
         const btn = document.getElementById('btnKeepActive');
         if (btn) btn.addEventListener('click', () => {
@@ -676,11 +676,11 @@ class SessionManager {
         // If warning is showing, don't reset automatically on mouse move, force clicking the button.
         // Wait, requirement: "presence detection... If user stops interacting... If no response is received following the warning..." 
         // We will only reset implicitly IF warning is NOT showing.
-        if (this.isWarning && e && e.type !== 'click') return; 
+        if (this.isWarning && e && e.type !== 'click') return;
 
         this.lastActivity = Date.now();
         clearTimeout(this.idleTimer);
-        
+
         // Setup timeout to trigger warning (2 mins)
         this.idleTimer = setTimeout(() => this.showWarning(), this.idleTimeoutMinutes * 60 * 1000);
     }
@@ -688,10 +688,10 @@ class SessionManager {
     showWarning() {
         this.isWarning = true;
         let countdown = this.warningSeconds;
-        
+
         const modal = document.getElementById('inactivityModal');
         const countSpan = document.getElementById('inactiveCountdown');
-        
+
         if (modal) {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -708,7 +708,7 @@ class SessionManager {
         this.warningInterval = setInterval(() => {
             countdown--;
             if (countSpan) countSpan.textContent = countdown;
-            
+
             if (countdown <= 0) {
                 this.forceLogout();
             }
@@ -718,7 +718,7 @@ class SessionManager {
     dismissWarning() {
         this.isWarning = false;
         clearInterval(this.warningInterval);
-        
+
         const modal = document.getElementById('inactivityModal');
         if (modal) {
             modal.classList.add('opacity-0');
@@ -735,11 +735,11 @@ class SessionManager {
         this.uiTimerInterval = setInterval(() => {
             const now = Date.now();
             const diff = now - this.startTime; // in ms
-            
+
             const hours = Math.floor(diff / (1000 * 60 * 60));
             const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const secs = Math.floor((diff % (1000 * 60)) / 1000);
-            
+
             const timeStr = [
                 hours.toString().padStart(2, '0'),
                 mins.toString().padStart(2, '0'),
@@ -748,7 +748,7 @@ class SessionManager {
 
             const timerEl = document.getElementById('sessionTimer');
             const timerElMobile = document.getElementById('sessionTimerMobile');
-            
+
             if (timerEl) timerEl.textContent = timeStr;
             if (timerElMobile) timerElMobile.textContent = timeStr;
 
@@ -767,13 +767,13 @@ class SessionManager {
 
     forceLogout() {
         this.endSession();
-        
+
         // Log out user
         sessionStorage.removeItem('activeUserId');
         state.currentUser = null;
         state.currentView = 'login';
         renderView();
-        
+
         // Need a slight delay to ensure UI updates before toast
         setTimeout(() => {
             showToast('Session timed out due to inactivity', 'warning');
